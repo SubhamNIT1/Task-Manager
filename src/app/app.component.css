@@ -1,0 +1,21 @@
+.app-container { padding: 16px; }
+.add-form { margin-bottom: 8px; }
+.task-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.task-title {
+  flex: 1;
+}
+.task-title.completed {
+  text-decoration: line-through;
+  color: rgba(0,0,0,0.45);
+}
+.loading-box, .error-box {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+}
+.meta { color: rgba(0,0,0,0.54); font-size: 12px; margin-left: 8px;}

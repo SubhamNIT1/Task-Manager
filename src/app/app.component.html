@@ -1,0 +1,38 @@
+<mat-card class="app-container">
+  <h1>Task Manager</h1>
+
+  <form [formGroup]="taskForm" (ngSubmit)="addTask()" class="add-form">
+    <mat-form-field appearance="fill" style="width:100%">
+      <mat-label>New task</mat-label>
+      <input matInput placeholder="Enter task title" formControlName="title" />
+      <button mat-icon-button matSuffix aria-label="Add" type="submit">
+        <mat-icon>add</mat-icon>
+      </button>
+    </mat-form-field>
+  </form>
+
+  <div style="margin-bottom:12px">
+    <button mat-raised-button color="primary" (click)="completeAll()">
+      Complete All
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading-box">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    <div>Loading tasks...</div>
+  </div>
+
+  <div *ngIf="errorMsg && !loading" class="error-box">
+    <p>{{ errorMsg }}</p>
+    <button mat-raised-button color="warn" (click)="retry()">Retry</button>
+  </div>
+
+  <mat-list *ngIf="!loading && !errorMsg">
+    <mat-list-item *ngFor="let task of tasks" class="task-item">
+      <mat-checkbox [checked]="task.completed" (change)="toggleCompleted(task)"></mat-checkbox>
+      <div class="task-title" [class.completed]="task.completed">{{ task.title }}</div>
+      <div class="meta" *ngIf="task.locallyAdded">(Local)</div>
+    </mat-list-item>
+    <div *ngIf="tasks.length === 0" style="padding:12px">No tasks to show.</div>
+  </mat-list>
+</mat-card>
